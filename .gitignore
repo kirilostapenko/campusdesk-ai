@@ -12,3 +12,7 @@ logs/
 eval/runs/*.json
 !eval/runs/.gitkeep
 .DS_Store
+
+state/
+logs/
+.pytest_cache/

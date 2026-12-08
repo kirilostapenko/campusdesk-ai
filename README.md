@@ -1,14 +1,20 @@
-# CampusDesk AI
+# CampusDesk AI — ПР14
 
-Індивідуальний навчальний проєкт — помічник оператора IT-підтримки навчального закладу.
+Помічник оператора IT-підтримки. Поточний етап — walking skeleton, без реального AI API. Чернетка зберігається в SQLite, не є підтвердженим тікетом.
 
-## Поточний етап: ПР13
+## Запуск (Windows PowerShell)
 
-Оператор вводить опис несправності, отримує структуровану чернетку з перевіреними довідковими кроками, переглядає її та підтверджує збереження заявки. Реалізація запланована на ПР14–ПР20; цей етап не містить застосунку.
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-dev.txt
+Copy-Item .env.example .env
+.venv\Scripts\python.exe -m uvicorn app.main:create_app --factory --port 8000
+```
 
-- [Паспорт](docs/passport.md)
-- [Backlog](docs/backlog.md)
-- [Початкові приклади](eval/cases.json)
-- [Використання AI](AI_USAGE.md)
+Відкрити http://127.0.0.1:8000, health: /api/health, OpenAPI: /docs. Токен локального демо вже в полі. Вводити лише синтетичні дані. Для тесту збою зупинити сервер, встановити в .env `MOCK_FAILURE_KIND=rate_limit` і `MOCK_FAILURE_RATE=1`, перезапустити; після демонстрації повернути `none` та `0`.
 
-Дані синтетичні. Тема очікує погодження викладача. Автор: Кіріл Остапенко.
+Тести: `.venv\Scripts\python.exe -m pytest -q`. Журнал: logs/app.jsonl. Зіставити записи за request_id. База: state/campusdesk.sqlite3.
+
+[Архітектура](docs/architecture.md) · [API](docs/api.md) · [Паспорт](docs/passport.md) · [Backlog](docs/backlog.md) · [ADR](docs/adr/) · [AI usage](AI_USAGE.md).
+
+Обмеження: лише mock, один локальний оператор, без реального пошуку, підтвердження, квот та фонового виконання. Ці можливості належать наступним етапам. Автор: Кіріл Остапенко.
