@@ -25,7 +25,9 @@ class Record(Model):
     id:str
     owner:str
     created_at:str
-    status:Literal['draft']='draft'
+    status:Literal['draft','confirmed']='draft'
+    original_summary:str|None=None
+    edited:bool=False
     draft:Draft
 class ProviderRequest(Model):
     messages:list[dict[str,str]]
@@ -46,3 +48,6 @@ class Error(Model):
     request_id:str
 class ErrorEnvelope(Model):
     error:Error
+
+class Edit(Model):
+    summary: str=Field(min_length=1,max_length=200)

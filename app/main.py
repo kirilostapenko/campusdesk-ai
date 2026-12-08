@@ -1,11 +1,11 @@
-import hmac,time
+import hmac,time,threading,hashlib
 from uuid import uuid4
 from pathlib import Path
 from fastapi import FastAPI,Request,Depends,HTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse,HTMLResponse
 from app.settings import Settings
-from app.models import Intake,Record,ErrorEnvelope,Error
+from app.models import Intake,Record,ErrorEnvelope,Error,Edit
 from app.storage import Storage
 from app.telemetry import Journal
 from app.gateway import Gateway
@@ -25,7 +25,11 @@ def create_app(settings=None):
         except Exception: response=error(req,'internal','Внутрішня помилка.',500)
         response.headers['X-Request-ID']=req.state.rid; return response
     @app.exception_handler(RequestValidationError)
-    async def validation(req,exc): return error(req,'validation','Некоректний вхід.',422)
+    async def validation(req,exc):
+        response=error(req,'validation','Некоректний вхід.',422)
+        import json
+        data=json.loads(response.body); data['error']['fields']=[{'field':str(e['loc'][-1]),'message':'Перевірте довжину та формат поля.'} for e in exc.errors()]
+        return JSONResponse(data,status_code=422)
     @app.exception_handler(HTTPException)
     async def http_error(req,exc): return error(req,'unauthorized' if exc.status_code==401 else 'not_found','Доступ заборонено.' if exc.status_code==401 else 'Не знайдено.',exc.status_code)
     @app.exception_handler(ProviderError)
@@ -38,8 +42,39 @@ def create_app(settings=None):
     @app.get('/api/health')
     def health():
         ok=db.healthy(); return JSONResponse(dict(status='ok' if ok else 'degraded',version=s.version,provider=s.provider,model=s.model,mode=s.provider,storage='ok' if ok else 'error',extra={'index':'loaded'},uptime_s=int(time.monotonic()-start)),status_code=200 if ok else 503)
+    lock=threading.Lock()
+    with db.connect() as c: c.execute('CREATE TABLE IF NOT EXISTS idempotency(owner TEXT, key TEXT, digest TEXT, id TEXT, PRIMARY KEY(owner,key))')
+    @app.get('/api/ui-config')
+    def config():
+        field=Intake.model_json_schema()['properties']['text']
+        return {'min':field['minLength'],'max':field['maxLength'],'provider':s.provider}
+    @app.get('/api/drafts',response_model=list[Record])
+    def history(user=Depends(owner)): return db.list(user)
+    @app.patch('/api/drafts/{id}',response_model=Record)
+    def edit(id:str,body:Edit,req:Request,user=Depends(owner)):
+        try: record=db.change(user,id,body.summary)
+        except ValueError: return error(req,'conflict','Підтверджену заявку не можна редагувати.',409)
+        if not record: raise HTTPException(404)
+        return record
+    @app.post('/api/drafts/{id}/confirm',response_model=Record)
+    def confirm(id:str,user=Depends(owner)):
+        record=db.change(user,id)
+        if not record: raise HTTPException(404)
+        return record
     @app.post('/api/drafts',response_model=Record,status_code=201)
-    def create(body:Intake,req:Request,user=Depends(owner)): return service.create(body,user,req.state.rid)
+    def create(body:Intake,req:Request,user=Depends(owner)):
+        key=req.headers.get('Idempotency-Key')
+        if not key: return service.create(body,user,req.state.rid)
+        if len(key)>128: return error(req,'validation','Некоректний ключ повтору.',422)
+        digest=hashlib.sha256(body.text.encode()).hexdigest()
+        with lock:
+            with db.connect() as c: row=c.execute('SELECT digest,id FROM idempotency WHERE owner=? AND key=?',(user,key)).fetchone()
+            if row:
+                if row[0]!=digest: return error(req,'conflict','Ключ вже використано для іншого тексту.',409)
+                return db.get(user,row[1])
+            record=service.create(body,user,req.state.rid)
+            with db.connect() as c: c.execute('INSERT INTO idempotency VALUES(?,?,?,?)',(user,key,digest,record.id))
+            return record
     @app.get('/api/drafts/{id}',response_model=Record)
     def get(id:str,user=Depends(owner)):
         record=db.get(user,id)
