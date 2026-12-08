@@ -5,6 +5,7 @@ class Model(BaseModel):
 class Intake(Model):
     text: str=Field(min_length=15,max_length=1200)
 class Structured(Model):
+    category: Literal["unknown","wifi","printer","account","software"]
     summary: str=Field(min_length=1,max_length=200)
     article_ids: list[str]=Field(max_length=3)
     missing_information: list[str]=Field(max_length=5)
@@ -13,10 +14,10 @@ class Reference(Model):
     article_title:str
     steps:list[str]
 class Draft(Model):
-    category:Literal['unknown','network','account']
+    category:Literal['unknown','network','wifi','printer','account','software']
     summary:str
     references:list[Reference]
-    source:Literal['mock']
+    source:Literal['mock','groq','record']
     missing_information:list[str]
     needs_human_review:bool=True
     warning:str
@@ -32,6 +33,7 @@ class ProviderRequest(Model):
     timeout:float
     temperature:float=0
     max_tokens:int=512
+    schema_:dict=Field(default_factory=dict)
 class ProviderResult(Model):
     text:str
     model:str
