@@ -1,8 +1,10 @@
-import json, threading
+import json, logging
+from logging.handlers import RotatingFileHandler
 from datetime import datetime,timezone
 class Journal:
     def __init__(self,path):
-        self.path=path; path.parent.mkdir(parents=True,exist_ok=True); self.lock=threading.Lock()
+        path.parent.mkdir(parents=True,exist_ok=True)
+        self.logger=logging.Logger(str(path)); handler=RotatingFileHandler(path,maxBytes=1000000,backupCount=3,encoding='utf-8'); self.logger.addHandler(handler)
     def event(self,rid,layer,event,**meta):
-        with self.lock,self.path.open('a',encoding='utf-8') as f:
-            f.write(json.dumps(dict(at=datetime.now(timezone.utc).isoformat(),request_id=rid,layer=layer,event=event,**meta),ensure_ascii=False)+'\n')
+        allowed={'model','input_tokens','output_tokens','cost_usd','seconds','prompt','article_ids','estimated_upper_bytes','reserve','attempt','kind','sources'}
+        self.logger.warning(json.dumps(dict(at=datetime.now(timezone.utc).isoformat(),request_id=rid,layer=layer,event=event,**{k:v for k,v in meta.items() if k in allowed}),ensure_ascii=False))

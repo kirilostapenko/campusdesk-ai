@@ -12,7 +12,7 @@ def test_api(tmp_path):
     assert r.json()['draft']['summary']==text
     assert c.get('/api/drafts/'+r.json()['id'],headers=headers).json()==r.json()
     assert c.get('/api/drafts/'+r.json()['id']).status_code==401
-    rid=r.headers['X-Request-ID']; layers={x['layer'] for x in map(json.loads,(tmp_path/'app.jsonl').read_text().splitlines()) if x['request_id']==rid}; assert layers=={'controller','service','orchestration','gateway','provider','storage'}
+    rid=r.headers['X-Request-ID']; layers={x['layer'] for x in map(json.loads,(tmp_path/'app.jsonl').read_text().splitlines()) if x['request_id']==rid}; assert layers=={'controller','service','orchestration','gateway','provider','storage','retrieval'}
 def test_service(tmp_path):
     app=build(tmp_path); assert app.state.service.create(Intake(text=text),'demo-operator','test').draft.summary==text
     assert app.state.service.create(Intake(text='Інша проблема з обліковим записом'),'demo-operator','test2').draft.summary!=text

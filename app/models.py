@@ -17,7 +17,7 @@ class Draft(Model):
     category:Literal['unknown','network','wifi','printer','account','software']
     summary:str
     references:list[Reference]
-    source:Literal['mock','groq','record']
+    source:Literal['mock','groq','record','fallback']
     missing_information:list[str]
     needs_human_review:bool=True
     warning:str

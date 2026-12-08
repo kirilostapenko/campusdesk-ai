@@ -33,7 +33,10 @@ def create_app(settings=None):
     @app.exception_handler(HTTPException)
     async def http_error(req,exc): return error(req,'unauthorized' if exc.status_code==401 else 'not_found','Доступ заборонено.' if exc.status_code==401 else 'Не знайдено.',exc.status_code)
     @app.exception_handler(ProviderError)
-    async def provider_error(req,exc): return error(req,exc.kind,exc.message,{'timeout':504,'rate_limit':429,'unavailable':503,'invalid_output':502}.get(exc.kind,503),exc.retryable)
+    async def provider_error(req,exc):
+        r=error(req,exc.kind,exc.message,{'timeout':504,'rate_limit':429,'busy':429,'local_rate_limit':429,'unavailable':503,'invalid_output':502}.get(exc.kind,503),exc.retryable)
+        if exc.retry_after: r.headers['Retry-After']=str(int(exc.retry_after+0.999))
+        return r
     def owner(req:Request):
         if not hmac.compare_digest(req.headers.get('Authorization','').encode(),('Bearer '+s.token.get_secret_value()).encode()): raise HTTPException(401)
         return 'demo-operator'
@@ -41,8 +44,8 @@ def create_app(settings=None):
     def ui(): return Path(__file__).with_name('static').joinpath('index.html').read_text(encoding='utf-8')
     @app.get('/api/health')
     def health():
-        ok=db.healthy(); return JSONResponse(dict(status='ok' if ok else 'degraded',version=s.version,provider=s.provider,model=s.model,mode=s.provider,storage='ok' if ok else 'error',extra={'index':'loaded'},uptime_s=int(time.monotonic()-start)),status_code=200 if ok else 503)
-    lock=threading.Lock()
+        ok=db.healthy(); return JSONResponse(dict(status='ok' if ok else 'degraded',version=s.version,provider=s.provider,model=s.model,mode=s.provider,storage='ok' if ok else 'error',extra={'index':'loaded','circuit':'open' if gateway.open_until>time.monotonic() else 'half_open' if gateway.open_until else 'closed','ai_enabled':s.ai_enabled},uptime_s=int(time.monotonic()-start)),status_code=200 if ok else 503)
+    lock=threading.Lock(); rate_lock=threading.Lock(); requests={}
     with db.connect() as c: c.execute('CREATE TABLE IF NOT EXISTS idempotency(owner TEXT, key TEXT, digest TEXT, id TEXT, PRIMARY KEY(owner,key))')
     @app.get('/api/ui-config')
     def config():
@@ -63,6 +66,10 @@ def create_app(settings=None):
         return record
     @app.post('/api/drafts',response_model=Record,status_code=201)
     def create(body:Intake,req:Request,user=Depends(owner)):
+        with rate_lock:
+            now=time.monotonic(); recent=[t for t in requests.get(user,[]) if now-t<60]
+            if len(recent)>=s.user_rpm: raise ProviderError('local_rate_limit','Локальний ліміт запитів.',True,60-(now-recent[0]))
+            requests[user]=recent+[now]
         key=req.headers.get('Idempotency-Key')
         if not key: return service.create(body,user,req.state.rid)
         if len(key)>128: return error(req,'validation','Некоректний ключ повтору.',422)

@@ -14,7 +14,16 @@ class Settings(BaseModel):
     rate:float=Field(default=0,ge=0,le=1)
     db:Path=Path('state/campusdesk.sqlite3')
     log:Path=Path('logs/app.jsonl')
-    version:str='0.17.0'
+    version:str='0.18.0'
+    ai_enabled:bool=True
+    fallback:bool=False
+    cache_ttl:int=120
+    attempts:int=Field(default=2,ge=1,le=3)
+    deadline:float=Field(default=25,gt=0)
+    daily_tokens:int=Field(default=180000,gt=0)
+    user_rpm:int=Field(default=20,gt=0)
+    concurrency:int=Field(default=2,gt=0)
+    retrieval_failure:bool=False
     daily_budget:float=Field(default=1,gt=0)
     input_price:float=Field(default=0.075,ge=0)
     output_price:float=Field(default=0.30,ge=0)
@@ -22,7 +31,7 @@ class Settings(BaseModel):
     @classmethod
     def from_env(cls):
         env={**dotenv_values('.env'),**os.environ}
-        names=dict(daily_budget='DAILY_BUDGET_USD',input_price='INPUT_PRICE',output_price='OUTPUT_PRICE',provider='LLM_PROVIDER',model='LLM_MODEL',api_key='LLM_API_KEY',base_url='LLM_BASE_URL',timeout='LLM_TIMEOUT_S',delay='MOCK_DELAY_MS',failure='MOCK_FAILURE_KIND',rate='MOCK_FAILURE_RATE',db='DB_PATH',log='LOG_FILE',version='APP_VERSION',token='ACCESS_TOKEN')
+        names=dict(ai_enabled='AI_ENABLED',fallback='AI_FALLBACK',cache_ttl='CACHE_TTL',attempts='LLM_ATTEMPTS',deadline='REQUEST_DEADLINE',daily_tokens='DAILY_TOKENS',user_rpm='USER_RPM',concurrency='AI_CONCURRENCY',retrieval_failure='RETRIEVAL_FAILURE',daily_budget='DAILY_BUDGET_USD',input_price='INPUT_PRICE',output_price='OUTPUT_PRICE',provider='LLM_PROVIDER',model='LLM_MODEL',api_key='LLM_API_KEY',base_url='LLM_BASE_URL',timeout='LLM_TIMEOUT_S',delay='MOCK_DELAY_MS',failure='MOCK_FAILURE_KIND',rate='MOCK_FAILURE_RATE',db='DB_PATH',log='LOG_FILE',version='APP_VERSION',token='ACCESS_TOKEN')
         try:
             s=cls(**{k:env[v] for k,v in names.items() if env.get(v) is not None})
             if not s.token.get_secret_value(): raise ValueError('empty token')

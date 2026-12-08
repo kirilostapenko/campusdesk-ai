@@ -11,7 +11,10 @@ class GroqProvider:
             a=self.client.chat.completions.create(model=r.model,messages=r.messages,temperature=r.temperature,max_completion_tokens=r.max_tokens,timeout=r.timeout,response_format={'type':'json_schema','json_schema':{'name':'triage','strict':True,'schema':r.schema_}})
             return ProviderResult(text=a.choices[0].message.content or '',model=a.model,input_tokens=a.usage.prompt_tokens,output_tokens=a.usage.completion_tokens)
         except o.APITimeoutError: raise ProviderError('timeout','Час очікування вичерпано.',True) from None
-        except o.RateLimitError: raise ProviderError('rate_limit','Ліміт провайдера.',True) from None
+        except o.RateLimitError as e:
+            try: wait=max(0,float(e.response.headers.get('Retry-After',0)))
+            except ValueError: wait=0
+            raise ProviderError('rate_limit','Ліміт провайдера.',True,wait) from None
         except (o.APIConnectionError,o.InternalServerError): raise ProviderError('unavailable','Провайдер недоступний.',True) from None
         except o.AuthenticationError: raise ProviderError('auth','Помилка автентифікації провайдера.') from None
         except o.APIError: raise ProviderError('bad_request','Провайдер відхилив запит.') from None

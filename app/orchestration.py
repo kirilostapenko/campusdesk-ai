@@ -1,3 +1,4 @@
+import time
 from app.models import Structured,Draft,Reference
 from app.providers.base import ProviderError
 from app.context import render,META
@@ -13,12 +14,25 @@ def validate(raw,text,articles=()):
     return d
 class Orchestration:
     def __init__(self,gateway,journal): self.gateway=gateway; self.journal=journal; self.index=KnowledgeIndex()
-    def draft(self,text,rid):
-        articles=candidates(self.index,text)
+    def draft(self,text,rid,owner='demo-operator'):
+        deadline=time.monotonic()+self.gateway.s.deadline
+        try:
+            if self.gateway.s.retrieval_failure: raise RuntimeError('simulated')
+            articles=candidates(self.index,text)
+            self.journal.event(rid,'retrieval','result',article_ids=[a['id'] for a in articles])
+        except Exception:
+            articles=[]; self.journal.event(rid,'retrieval','failure',kind='unavailable')
+        def fallback():
+            self.journal.event(rid,'orchestration','fallback')
+            return Draft(category='unknown',summary=SAFE,references=[],source='fallback',missing_information=['Уточніть опис проблеми.'],warning='Резервний режим без AI; потрібна перевірка оператором.')
+        if not self.gateway.s.ai_enabled: return fallback()
         for attempt in range(2):
             messages,sizes=render(text,'Попередній результат не пройшов перевірку схеми, джерела або дозволених значень. Виправ JSON.' if attempt else '',articles)
             self.journal.event(rid,'orchestration','prepare',prompt=META['version'],sources=['prompt','input','knowledge'],article_ids=[a['id'] for a in articles],estimated_upper_bytes=sizes,reserve=META['max_tokens'])
-            result=self.gateway.generate(messages,rid)
+            try: result=self.gateway.generate(messages,rid,owner,bypass=bool(attempt),deadline=deadline)
+            except ProviderError as e:
+                if self.gateway.s.fallback and e.kind in ('timeout','unavailable','rate_limit','budget','busy'): return fallback()
+                raise
             try: d=validate(result.text,text,articles)
             except ValueError:
                 self.journal.event(rid,'orchestration','invalid_output',attempt=attempt+1)
