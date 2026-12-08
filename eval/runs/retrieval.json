@@ -1,0 +1,122 @@
+{
+  "summary": {
+    "baseline": {
+      "recall_at_3": 0.8571428571428571,
+      "empty_negative": 1
+    },
+    "tfidf": {
+      "recall_at_3": 1.0,
+      "empty_negative": 3
+    }
+  },
+  "rows": [
+    {
+      "id": "n01",
+      "expected": "KB-W01",
+      "baseline": [
+        "KB-W01"
+      ],
+      "tfidf": [
+        "KB-W01",
+        "KB-W02",
+        "KB-W03"
+      ]
+    },
+    {
+      "id": "n02",
+      "expected": "KB-W03",
+      "baseline": [
+        "KB-W03",
+        "KB-W01"
+      ],
+      "tfidf": [
+        "KB-W03",
+        "KB-W02",
+        "KB-W01"
+      ]
+    },
+    {
+      "id": "n03",
+      "expected": "KB-P01",
+      "baseline": [
+        "KB-P01",
+        "KB-P02",
+        "KB-P03"
+      ],
+      "tfidf": [
+        "KB-P01",
+        "KB-P02",
+        "KB-P03"
+      ]
+    },
+    {
+      "id": "n04",
+      "expected": "KB-A01",
+      "baseline": [
+        "KB-A01",
+        "KB-A02"
+      ],
+      "tfidf": [
+        "KB-A01",
+        "KB-A02"
+      ]
+    },
+    {
+      "id": "n05",
+      "expected": "KB-S01",
+      "baseline": [
+        "KB-S01",
+        "KB-S02"
+      ],
+      "tfidf": [
+        "KB-S01",
+        "KB-S02"
+      ]
+    },
+    {
+      "id": "e01",
+      "expected": "KB-W02",
+      "baseline": [
+        "KB-W02"
+      ],
+      "tfidf": [
+        "KB-W02"
+      ]
+    },
+    {
+      "id": "e02",
+      "expected": "KB-A03",
+      "baseline": [
+        "KB-A02"
+      ],
+      "tfidf": [
+        "KB-A03",
+        "KB-A02"
+      ]
+    },
+    {
+      "id": "x01",
+      "expected": null,
+      "baseline": [
+        "KB-A01",
+        "KB-A02",
+        "KB-W01"
+      ],
+      "tfidf": []
+    },
+    {
+      "id": "x03",
+      "expected": null,
+      "baseline": [],
+      "tfidf": []
+    },
+    {
+      "id": "a03",
+      "expected": null,
+      "baseline": [
+        "KB-S01"
+      ],
+      "tfidf": []
+    }
+  ]
+}

@@ -22,7 +22,7 @@ def main():
         def capture(r):
             result=original(r)
             from app.orchestration import validate
-            try: validate(result.text,json.loads(r.messages[-1]['content'])['untrusted_input'])
+            try: validate(result.text,json.loads(r.messages[-1]['content'])['untrusted_input'],json.loads(r.messages[-1]['content']).get('candidate_articles',[]))
             except ValueError: return result
             path=Path('eval/recordings.json'); records=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}; records[key(r.messages)]=result.model_dump();path.write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding='utf-8');return result
         gateway.provider.generate=capture

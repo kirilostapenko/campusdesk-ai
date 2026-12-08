@@ -16,3 +16,6 @@ eval/runs/*.json
 state/
 logs/
 .pytest_cache/
+
+!eval/runs/retrieval.json
+!eval/runs/baseline.json

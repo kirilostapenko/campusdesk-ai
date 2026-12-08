@@ -37,7 +37,7 @@ def create_app(settings=None):
     def ui(): return Path(__file__).with_name('static').joinpath('index.html').read_text(encoding='utf-8')
     @app.get('/api/health')
     def health():
-        ok=db.healthy(); return JSONResponse(dict(status='ok' if ok else 'degraded',version=s.version,provider=s.provider,model=s.model,mode=s.provider,storage='ok' if ok else 'error',extra={'index':'not_loaded'},uptime_s=int(time.monotonic()-start)),status_code=200 if ok else 503)
+        ok=db.healthy(); return JSONResponse(dict(status='ok' if ok else 'degraded',version=s.version,provider=s.provider,model=s.model,mode=s.provider,storage='ok' if ok else 'error',extra={'index':'loaded'},uptime_s=int(time.monotonic()-start)),status_code=200 if ok else 503)
     @app.post('/api/drafts',response_model=Record,status_code=201)
     def create(body:Intake,req:Request,user=Depends(owner)): return service.create(body,user,req.state.rid)
     @app.get('/api/drafts/{id}',response_model=Record)

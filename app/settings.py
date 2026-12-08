@@ -14,7 +14,7 @@ class Settings(BaseModel):
     rate:float=Field(default=0,ge=0,le=1)
     db:Path=Path('state/campusdesk.sqlite3')
     log:Path=Path('logs/app.jsonl')
-    version:str='0.15.0'
+    version:str='0.16.0'
     daily_budget:float=Field(default=1,gt=0)
     input_price:float=Field(default=0.075,ge=0)
     output_price:float=Field(default=0.30,ge=0)
