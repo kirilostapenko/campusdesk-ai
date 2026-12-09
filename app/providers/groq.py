@@ -17,5 +17,11 @@ class GroqProvider:
             raise ProviderError('rate_limit','Ліміт провайдера.',True,wait) from None
         except (o.APIConnectionError,o.InternalServerError): raise ProviderError('unavailable','Провайдер недоступний.',True) from None
         except o.AuthenticationError: raise ProviderError('auth','Помилка автентифікації провайдера.') from None
+        except o.BadRequestError as e:
+            code=getattr(e,'code',None)
+            if code in ('json_validate_failed','json_schema_validation_failed'):
+                raise ProviderError('invalid_output','Провайдер не зміг сформувати JSON.') from None
+            safe_code=code if code in ('invalid_request_error','context_length_exceeded','model_not_found') else 'other'
+            raise ProviderError('bad_request',f'Провайдер відхилив запит ({safe_code}).') from None
         except o.APIError: raise ProviderError('bad_request','Провайдер відхилив запит.') from None
     def stream(self,r): yield self.generate(r).text

@@ -3,7 +3,7 @@ from pathlib import Path
 from app.models import ProviderResult
 from .base import ProviderError
 PATH=Path('eval/recordings.json')
-def key(messages): return hashlib.sha256(json.dumps(messages,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+def key(messages): return hashlib.sha256(json.dumps([{k:v.strip() for k,v in m.items()} for m in messages],ensure_ascii=False,sort_keys=True).encode()).hexdigest()
 class RecordProvider:
     def generate(self,r):
         data=json.loads(PATH.read_text(encoding='utf-8')) if PATH.exists() else {}

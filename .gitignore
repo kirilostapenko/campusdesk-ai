@@ -19,3 +19,4 @@ logs/
 
 !eval/runs/retrieval.json
 !eval/runs/baseline.json
+!eval/runs/pr19-*.json

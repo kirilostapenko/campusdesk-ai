@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 from app.models import Structured
-P=Path(__file__).resolve().parents[1]/'prompts/triage/v2.md'
+P=Path(__file__).resolve().parents[1]/'prompts/triage/v3.md'
 META, PROMPT=P.read_text(encoding='utf-8').split('\n',1)
 META=json.loads(META)
 def clean_schema(node):

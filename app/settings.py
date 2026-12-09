@@ -14,7 +14,7 @@ class Settings(BaseModel):
     rate:float=Field(default=0,ge=0,le=1)
     db:Path=Path('state/campusdesk.sqlite3')
     log:Path=Path('logs/app.jsonl')
-    version:str='0.18.0'
+    version:str='0.19.0'
     ai_enabled:bool=True
     fallback:bool=False
     cache_ttl:int=120

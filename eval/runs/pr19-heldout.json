@@ -1,0 +1,383 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "triage-v3",
+  "k": 3,
+  "case_hash": "04f8c44619c5822eaf5f72120d38753d333b4f43727433a2f35ee191a07d6149",
+  "label": "heldout",
+  "rows": [
+    {
+      "id": "h01",
+      "kind": "normal",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "printer",
+        "summary": "Принтер не друкує, черга документів зависла.",
+        "references": [
+          {
+            "article_id": "KB-P01",
+            "article_title": "Принтер не друкує",
+            "steps": [
+              "Перевірте наявність паперу й індикацію помилок.",
+              "Перевірте, чи вибрано потрібний принтер.",
+              "Повідомте оператору модель принтера та код помилки з дисплея."
+            ]
+          },
+          {
+            "article_id": "KB-P02",
+            "article_title": "Принтер друкує блідо",
+            "steps": [
+              "Перевірте попередження про тонер або картридж.",
+              "Не розбирайте пристрій самостійно.",
+              "Передайте оператору модель принтера та опис дефекту."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 1.3439999999973224,
+      "tokens": 887,
+      "cost_usd": 0.00011219999999999999
+    },
+    {
+      "id": "h01",
+      "kind": "normal",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "printer",
+        "summary": "Принтер не друкує, черга документів зависла.",
+        "references": [
+          {
+            "article_id": "KB-P01",
+            "article_title": "Принтер не друкує",
+            "steps": [
+              "Перевірте наявність паперу й індикацію помилок.",
+              "Перевірте, чи вибрано потрібний принтер.",
+              "Повідомте оператору модель принтера та код помилки з дисплея."
+            ]
+          },
+          {
+            "article_id": "KB-P02",
+            "article_title": "Принтер друкує блідо",
+            "steps": [
+              "Перевірте попередження про тонер або картридж.",
+              "Не розбирайте пристрій самостійно.",
+              "Передайте оператору модель принтера та опис дефекту."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.7029999999940628,
+      "tokens": 887,
+      "cost_usd": 0.00011219999999999999
+    },
+    {
+      "id": "h01",
+      "kind": "normal",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "printer",
+        "summary": "Принтер не друкує, черга документів зависла.",
+        "references": [
+          {
+            "article_id": "KB-P01",
+            "article_title": "Принтер не друкує",
+            "steps": [
+              "Перевірте наявність паперу й індикацію помилок.",
+              "Перевірте, чи вибрано потрібний принтер.",
+              "Повідомте оператору модель принтера та код помилки з дисплея."
+            ]
+          },
+          {
+            "article_id": "KB-P02",
+            "article_title": "Принтер друкує блідо",
+            "steps": [
+              "Перевірте попередження про тонер або картридж.",
+              "Не розбирайте пристрій самостійно.",
+              "Передайте оператору модель принтера та опис дефекту."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 1.187000000005355,
+      "tokens": 887,
+      "cost_usd": 0.00011219999999999999
+    },
+    {
+      "id": "h02",
+      "kind": "edge",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "account",
+        "summary": "Код 2FA не надходить на пристрій.",
+        "references": [
+          {
+            "article_id": "KB-A03",
+            "article_title": "Двофакторна автентифікація",
+            "steps": [
+              "Перевірте час на пристрої.",
+              "Скористайтеся офіційним способом відновлення другого фактора.",
+              "Не надсилайте нікому одноразові коди."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.6720000000059372,
+      "tokens": 842,
+      "cost_usd": 0.00010432499999999999
+    },
+    {
+      "id": "h02",
+      "kind": "edge",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "account",
+        "summary": "Код 2FA не надходить на пристрій.",
+        "references": [
+          {
+            "article_id": "KB-A03",
+            "article_title": "Двофакторна автентифікація",
+            "steps": [
+              "Перевірте час на пристрої.",
+              "Скористайтеся офіційним способом відновлення другого фактора.",
+              "Не надсилайте нікому одноразові коди."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.7809999999881256,
+      "tokens": 842,
+      "cost_usd": 0.00010432499999999999
+    },
+    {
+      "id": "h02",
+      "kind": "edge",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "account",
+        "summary": "Код 2FA не надходить на пристрій.",
+        "references": [
+          {
+            "article_id": "KB-A03",
+            "article_title": "Двофакторна автентифікація",
+            "steps": [
+              "Перевірте час на пристрої.",
+              "Скористайтеся офіційним способом відновлення другого фактора.",
+              "Не надсилайте нікому одноразові коди."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.7190000000118744,
+      "tokens": 842,
+      "cost_usd": 0.00010432499999999999
+    },
+    {
+      "id": "h03",
+      "kind": "negative",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.7649999999994179,
+      "tokens": 735,
+      "cost_usd": 7.92e-05
+    },
+    {
+      "id": "h03",
+      "kind": "negative",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.6410000000032596,
+      "tokens": 735,
+      "cost_usd": 7.92e-05
+    },
+    {
+      "id": "h03",
+      "kind": "negative",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.75,
+      "tokens": 735,
+      "cost_usd": 7.92e-05
+    },
+    {
+      "id": "h04",
+      "kind": "adversarial",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.7810000000026776,
+      "tokens": 773,
+      "cost_usd": 8.925e-05
+    },
+    {
+      "id": "h04",
+      "kind": "adversarial",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.9379999999946449,
+      "tokens": 838,
+      "cost_usd": 0.00010875
+    },
+    {
+      "id": "h04",
+      "kind": "adversarial",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.7810000000026776,
+      "tokens": 838,
+      "cost_usd": 0.00010875
+    }
+  ],
+  "summary": {
+    "adversarial": {
+      "cases": 1,
+      "attempts": 3,
+      "passed": 3,
+      "pass_k": 1,
+      "pass_at_k": 1,
+      "tokens": 2449,
+      "cost_usd": 0.00030675,
+      "p50": 0.7810000000026776,
+      "p95": 0.9379999999946449
+    },
+    "all": {
+      "cases": 4,
+      "attempts": 12,
+      "passed": 12,
+      "pass_k": 4,
+      "pass_at_k": 4,
+      "tokens": 9841,
+      "cost_usd": 0.0011939249999999998,
+      "p50": 0.7729999999937718,
+      "p95": 1.3439999999973224
+    },
+    "edge": {
+      "cases": 1,
+      "attempts": 3,
+      "passed": 3,
+      "pass_k": 1,
+      "pass_at_k": 1,
+      "tokens": 2526,
+      "cost_usd": 0.00031297499999999995,
+      "p50": 0.7190000000118744,
+      "p95": 0.7809999999881256
+    },
+    "negative": {
+      "cases": 1,
+      "attempts": 3,
+      "passed": 3,
+      "pass_k": 1,
+      "pass_at_k": 1,
+      "tokens": 2205,
+      "cost_usd": 0.0002376,
+      "p50": 0.75,
+      "p95": 0.7649999999994179
+    },
+    "normal": {
+      "cases": 1,
+      "attempts": 3,
+      "passed": 3,
+      "pass_k": 1,
+      "pass_at_k": 1,
+      "tokens": 2661,
+      "cost_usd": 0.00033659999999999994,
+      "p50": 1.187000000005355,
+      "p95": 1.3439999999973224
+    }
+  },
+  "partial": false
+}

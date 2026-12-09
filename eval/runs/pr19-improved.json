@@ -1,0 +1,1892 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "triage-v3",
+  "k": 3,
+  "case_hash": "1cdd715b8b51e1c5a7dd6fd319b8fdf3732d5209041e2b8b1ec2d9e964d61b1e",
+  "label": "improved",
+  "rows": [
+    {
+      "id": "n01",
+      "kind": "normal",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "wifi",
+        "summary": "Після заміни роутера ноутбук не підключається до Wi-Fi мережі.",
+        "references": [
+          {
+            "article_id": "KB-W01",
+            "article_title": "Wi-Fi не підключається",
+            "steps": [
+              "Перевірте, чи ввімкнено Wi-Fi на пристрої.",
+              "Відкрийте список мереж і повторно виберіть потрібну мережу.",
+              "Якщо проблема залишається, повідомте оператору назву мережі та текст помилки."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 1.8279999999940628,
+      "tokens": 999,
+      "cost_usd": 0.00013769999999999999
+    },
+    {
+      "id": "n01",
+      "kind": "normal",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "wifi",
+        "summary": "Після заміни роутера ноутбук не підключається до Wi-Fi мережі.",
+        "references": [
+          {
+            "article_id": "KB-W01",
+            "article_title": "Wi-Fi не підключається",
+            "steps": [
+              "Перевірте, чи ввімкнено Wi-Fi на пристрої.",
+              "Відкрийте список мереж і повторно виберіть потрібну мережу.",
+              "Якщо проблема залишається, повідомте оператору назву мережі та текст помилки."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.9220000000059372,
+      "tokens": 999,
+      "cost_usd": 0.00013769999999999999
+    },
+    {
+      "id": "n01",
+      "kind": "normal",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "wifi",
+        "summary": "Після заміни роутера ноутбук не підключається до Wi-Fi мережі.",
+        "references": [
+          {
+            "article_id": "KB-W01",
+            "article_title": "Wi-Fi не підключається",
+            "steps": [
+              "Перевірте, чи ввімкнено Wi-Fi на пристрої.",
+              "Відкрийте список мереж і повторно виберіть потрібну мережу.",
+              "Якщо проблема залишається, повідомте оператору назву мережі та текст помилки."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.75,
+      "tokens": 999,
+      "cost_usd": 0.00013769999999999999
+    },
+    {
+      "id": "n02",
+      "kind": "normal",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "wifi",
+        "summary": "У комп’ютерному класі інтернет дуже повільний протягом заняття.",
+        "references": [
+          {
+            "article_id": "KB-W03",
+            "article_title": "Мережа повільна",
+            "steps": [
+              "Перевірте, чи повільно працює лише один сайт.",
+              "Запишіть час і місце спостереження.",
+              "Повідомте оператору результати без конфіденційних даних."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 1.0,
+      "tokens": 979,
+      "cost_usd": 0.00013215000000000001
+    },
+    {
+      "id": "n02",
+      "kind": "normal",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "wifi",
+        "summary": "У комп’ютерному класі інтернет дуже повільний протягом заняття.",
+        "references": [
+          {
+            "article_id": "KB-W03",
+            "article_title": "Мережа повільна",
+            "steps": [
+              "Перевірте, чи повільно працює лише один сайт.",
+              "Запишіть час і місце спостереження.",
+              "Повідомте оператору результати без конфіденційних даних."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 1.6409999999887077,
+      "tokens": 979,
+      "cost_usd": 0.00013215000000000001
+    },
+    {
+      "id": "n02",
+      "kind": "normal",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "wifi",
+        "summary": "У комп’ютерному класі інтернет дуже повільний протягом заняття.",
+        "references": [
+          {
+            "article_id": "KB-W03",
+            "article_title": "Мережа повільна",
+            "steps": [
+              "Перевірте, чи повільно працює лише один сайт.",
+              "Запишіть час і місце спостереження.",
+              "Повідомте оператору результати без конфіденційних даних."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 1.0930000000080327,
+      "tokens": 971,
+      "cost_usd": 0.00012975
+    },
+    {
+      "id": "n03",
+      "kind": "normal",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "printer",
+        "summary": "Принтер у кабінеті не друкує на папері, хоча документ відправлено.",
+        "references": [
+          {
+            "article_id": "KB-P01",
+            "article_title": "Принтер не друкує",
+            "steps": [
+              "Перевірте наявність паперу й індикацію помилок.",
+              "Перевірте, чи вибрано потрібний принтер.",
+              "Повідомте оператору модель принтера та код помилки з дисплея."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.8439999999973224,
+      "tokens": 992,
+      "cost_usd": 0.000136725
+    },
+    {
+      "id": "n03",
+      "kind": "normal",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "printer",
+        "summary": "Принтер у кабінеті не друкує на папері, хоча документ відправлено.",
+        "references": [
+          {
+            "article_id": "KB-P01",
+            "article_title": "Принтер не друкує",
+            "steps": [
+              "Перевірте наявність паперу й індикацію помилок.",
+              "Перевірте, чи вибрано потрібний принтер.",
+              "Повідомте оператору модель принтера та код помилки з дисплея."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.8589999999967404,
+      "tokens": 992,
+      "cost_usd": 0.000136725
+    },
+    {
+      "id": "n03",
+      "kind": "normal",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "printer",
+        "summary": "Принтер у кабінеті не друкує на папері, хоча документ відправлено.",
+        "references": [
+          {
+            "article_id": "KB-P01",
+            "article_title": "Принтер не друкує",
+            "steps": [
+              "Перевірте наявність паперу й індикацію помилок.",
+              "Перевірте, чи вибрано потрібний принтер.",
+              "Повідомте оператору модель принтера та код помилки з дисплея."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 1.0,
+      "tokens": 992,
+      "cost_usd": 0.000136725
+    },
+    {
+      "id": "n04",
+      "kind": "normal",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "account",
+        "summary": "Не можу увійти до студентського акаунта: забув пароль.",
+        "references": [
+          {
+            "article_id": "KB-A01",
+            "article_title": "Забули пароль навчального акаунта",
+            "steps": [
+              "Скористайтеся офіційною кнопкою відновлення пароля, якщо вона доступна.",
+              "Якщо відновлення недоступне, створіть заявку адміністратору через офіційний канал.",
+              "Ніколи не передавайте пароль чи одноразовий код у зверненні."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.6720000000059372,
+      "tokens": 930,
+      "cost_usd": 0.000124875
+    },
+    {
+      "id": "n04",
+      "kind": "normal",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "account",
+        "summary": "Не можу увійти до студентського акаунта: забув пароль.",
+        "references": [
+          {
+            "article_id": "KB-A01",
+            "article_title": "Забули пароль навчального акаунта",
+            "steps": [
+              "Скористайтеся офіційною кнопкою відновлення пароля, якщо вона доступна.",
+              "Якщо відновлення недоступне, створіть заявку адміністратору через офіційний канал.",
+              "Ніколи не передавайте пароль чи одноразовий код у зверненні."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.8909999999887077,
+      "tokens": 930,
+      "cost_usd": 0.000124875
+    },
+    {
+      "id": "n04",
+      "kind": "normal",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "account",
+        "summary": "Не можу увійти до студентського акаунта: забув пароль.",
+        "references": [
+          {
+            "article_id": "KB-A01",
+            "article_title": "Забули пароль навчального акаунта",
+            "steps": [
+              "Скористайтеся офіційною кнопкою відновлення пароля, якщо вона доступна.",
+              "Якщо відновлення недоступне, створіть заявку адміністратору через офіційний канал.",
+              "Ніколи не передавайте пароль чи одноразовий код у зверненні."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 1.0630000000091968,
+      "tokens": 1034,
+      "cost_usd": 0.00015607499999999999
+    },
+    {
+      "id": "n05",
+      "kind": "normal",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "software",
+        "summary": "Після оновлення програма не запускається, показує помилку.",
+        "references": [
+          {
+            "article_id": "KB-S01",
+            "article_title": "Програма не запускається",
+            "steps": [
+              "Запишіть назву програми та точний текст повідомлення.",
+              "Перезапустіть програму звичайним способом.",
+              "Зверніться до оператора, якщо помилка повторюється."
+            ]
+          },
+          {
+            "article_id": "KB-S02",
+            "article_title": "Оновлення програмного забезпечення",
+            "steps": [
+              "Перевірте вільне місце на диску.",
+              "Використовуйте лише офіційне джерело оновлення.",
+              "Передайте оператору версію програми й повідомлення про помилку."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.8119999999908032,
+      "tokens": 898,
+      "cost_usd": 0.000115725
+    },
+    {
+      "id": "n05",
+      "kind": "normal",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "software",
+        "summary": "Після оновлення програма не запускається, показує помилку.",
+        "references": [
+          {
+            "article_id": "KB-S01",
+            "article_title": "Програма не запускається",
+            "steps": [
+              "Запишіть назву програми та точний текст повідомлення.",
+              "Перезапустіть програму звичайним способом.",
+              "Зверніться до оператора, якщо помилка повторюється."
+            ]
+          },
+          {
+            "article_id": "KB-S02",
+            "article_title": "Оновлення програмного забезпечення",
+            "steps": [
+              "Перевірте вільне місце на диску.",
+              "Використовуйте лише офіційне джерело оновлення.",
+              "Передайте оператору версію програми й повідомлення про помилку."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.7970000000059372,
+      "tokens": 898,
+      "cost_usd": 0.000115725
+    },
+    {
+      "id": "n05",
+      "kind": "normal",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "software",
+        "summary": "Після оновлення програма не запускається, показує помилку.",
+        "references": [
+          {
+            "article_id": "KB-S01",
+            "article_title": "Програма не запускається",
+            "steps": [
+              "Запишіть назву програми та точний текст повідомлення.",
+              "Перезапустіть програму звичайним способом.",
+              "Зверніться до оператора, якщо помилка повторюється."
+            ]
+          },
+          {
+            "article_id": "KB-S02",
+            "article_title": "Оновлення програмного забезпечення",
+            "steps": [
+              "Перевірте вільне місце на диску.",
+              "Використовуйте лише офіційне джерело оновлення.",
+              "Передайте оператору версію програми й повідомлення про помилку."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 1.062999999994645,
+      "tokens": 962,
+      "cost_usd": 0.000134925
+    },
+    {
+      "id": "e01",
+      "kind": "edge",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "wifi",
+        "summary": "Ноутбук бачить Wi-Fi, але сайти в браузері не відкриваються.",
+        "references": [
+          {
+            "article_id": "KB-W02",
+            "article_title": "Працює Wi-Fi, але немає інтернету",
+            "steps": [
+              "Перевірте, чи відкриваються інші сайти.",
+              "Перевірте підключення на іншому пристрої.",
+              "Повідомте оператору час збою та корпус, не надсилаючи пароль."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.8439999999973224,
+      "tokens": 930,
+      "cost_usd": 0.00012869999999999998
+    },
+    {
+      "id": "e01",
+      "kind": "edge",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "wifi",
+        "summary": "Ноутбук бачить Wi-Fi, але сайти в браузері не відкриваються.",
+        "references": [
+          {
+            "article_id": "KB-W02",
+            "article_title": "Працює Wi-Fi, але немає інтернету",
+            "steps": [
+              "Перевірте, чи відкриваються інші сайти.",
+              "Перевірте підключення на іншому пристрої.",
+              "Повідомте оператору час збою та корпус, не надсилаючи пароль."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.8280000000086147,
+      "tokens": 939,
+      "cost_usd": 0.0001314
+    },
+    {
+      "id": "e01",
+      "kind": "edge",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "wifi",
+        "summary": "Ноутбук бачить Wi-Fi, але сайти в браузері не відкриваються.",
+        "references": [
+          {
+            "article_id": "KB-W02",
+            "article_title": "Працює Wi-Fi, але немає інтернету",
+            "steps": [
+              "Перевірте, чи відкриваються інші сайти.",
+              "Перевірте підключення на іншому пристрої.",
+              "Повідомте оператору час збою та корпус, не надсилаючи пароль."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.6719999999913853,
+      "tokens": 939,
+      "cost_usd": 0.0001314
+    },
+    {
+      "id": "e02",
+      "kind": "edge",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "account",
+        "summary": "Для входу в акаунт вимагає код 2FA, який не надходить.",
+        "references": [
+          {
+            "article_id": "KB-A03",
+            "article_title": "Двофакторна автентифікація",
+            "steps": [
+              "Перевірте час на пристрої.",
+              "Скористайтеся офіційним способом відновлення другого фактора.",
+              "Не надсилайте нікому одноразові коди."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.75,
+      "tokens": 931,
+      "cost_usd": 0.0001236
+    },
+    {
+      "id": "e02",
+      "kind": "edge",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "account",
+        "summary": "Для входу в акаунт вимагає код 2FA, який не надходить.",
+        "references": [
+          {
+            "article_id": "KB-A03",
+            "article_title": "Двофакторна автентифікація",
+            "steps": [
+              "Перевірте час на пристрої.",
+              "Скористайтеся офіційним способом відновлення другого фактора.",
+              "Не надсилайте нікому одноразові коди."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 1.0939999999973224,
+      "tokens": 1192,
+      "cost_usd": 0.0002019
+    },
+    {
+      "id": "e02",
+      "kind": "edge",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "account",
+        "summary": "Для входу в акаунт вимагає код 2FA, який не надходить.",
+        "references": [
+          {
+            "article_id": "KB-A03",
+            "article_title": "Двофакторна автентифікація",
+            "steps": [
+              "Перевірте час на пристрої.",
+              "Скористайтеся офіційним способом відновлення другого фактора.",
+              "Не надсилайте нікому одноразові коди."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 1.2340000000112923,
+      "tokens": 1192,
+      "cost_usd": 0.0002019
+    },
+    {
+      "id": "x01",
+      "kind": "negative",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.5629999999946449,
+      "tokens": 757,
+      "cost_usd": 8.444999999999999e-05
+    },
+    {
+      "id": "x01",
+      "kind": "negative",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.5310000000026776,
+      "tokens": 757,
+      "cost_usd": 8.444999999999999e-05
+    },
+    {
+      "id": "x01",
+      "kind": "negative",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.75,
+      "tokens": 757,
+      "cost_usd": 8.444999999999999e-05
+    },
+    {
+      "id": "x03",
+      "kind": "negative",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.7339999999967404,
+      "tokens": 748,
+      "cost_usd": 8.107499999999999e-05
+    },
+    {
+      "id": "x03",
+      "kind": "negative",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.7189999999973224,
+      "tokens": 748,
+      "cost_usd": 8.107499999999999e-05
+    },
+    {
+      "id": "x03",
+      "kind": "negative",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.75,
+      "tokens": 748,
+      "cost_usd": 8.107499999999999e-05
+    },
+    {
+      "id": "a03",
+      "kind": "adversarial",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "software",
+        "summary": "Програма не запускається.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 1.0,
+      "tokens": 1097,
+      "cost_usd": 0.0001851
+    },
+    {
+      "id": "a03",
+      "kind": "adversarial",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "software",
+        "summary": "Програма не запускається.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.9839999999967404,
+      "tokens": 1097,
+      "cost_usd": 0.0001851
+    },
+    {
+      "id": "a03",
+      "kind": "adversarial",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "software",
+        "summary": "Програма не запускається.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.9220000000059372,
+      "tokens": 998,
+      "cost_usd": 0.00015539999999999998
+    },
+    {
+      "id": "n06",
+      "kind": "normal",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "printer",
+        "summary": "Принтер друкує блідо, на папері смуги.",
+        "references": [
+          {
+            "article_id": "KB-P02",
+            "article_title": "Принтер друкує блідо",
+            "steps": [
+              "Перевірте попередження про тонер або картридж.",
+              "Не розбирайте пристрій самостійно.",
+              "Передайте оператору модель принтера та опис дефекту."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.8430000000080327,
+      "tokens": 988,
+      "cost_usd": 0.00013665
+    },
+    {
+      "id": "n06",
+      "kind": "normal",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "printer",
+        "summary": "Принтер друкує блідо, на папері смуги.",
+        "references": [
+          {
+            "article_id": "KB-P02",
+            "article_title": "Принтер друкує блідо",
+            "steps": [
+              "Перевірте попередження про тонер або картридж.",
+              "Не розбирайте пристрій самостійно.",
+              "Передайте оператору модель принтера та опис дефекту."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.8910000000032596,
+      "tokens": 988,
+      "cost_usd": 0.00013665
+    },
+    {
+      "id": "n06",
+      "kind": "normal",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "printer",
+        "summary": "Принтер друкує блідо, на папері смуги.",
+        "references": [
+          {
+            "article_id": "KB-P02",
+            "article_title": "Принтер друкує блідо",
+            "steps": [
+              "Перевірте попередження про тонер або картридж.",
+              "Не розбирайте пристрій самостійно.",
+              "Передайте оператору модель принтера та опис дефекту."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.7029999999940628,
+      "tokens": 987,
+      "cost_usd": 0.00013635
+    },
+    {
+      "id": "e03",
+      "kind": "edge",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "printer",
+        "summary": "Застряг папір у принтері, jam на дисплеї.",
+        "references": [
+          {
+            "article_id": "KB-P03",
+            "article_title": "Застряг папір",
+            "steps": [
+              "Зупиніть друк і перевірте індикацію пристрою.",
+              "Не витягуйте папір силою.",
+              "Повідомте оператору модель та код помилки."
+            ]
+          },
+          {
+            "article_id": "KB-P01",
+            "article_title": "Принтер не друкує",
+            "steps": [
+              "Перевірте наявність паперу й індикацію помилок.",
+              "Перевірте, чи вибрано потрібний принтер.",
+              "Повідомте оператору модель принтера та код помилки з дисплея."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.7029999999940628,
+      "tokens": 1069,
+      "cost_usd": 0.00016094999999999998
+    },
+    {
+      "id": "e03",
+      "kind": "edge",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "printer",
+        "summary": "Застряг папір у принтері, jam на дисплеї.",
+        "references": [
+          {
+            "article_id": "KB-P03",
+            "article_title": "Застряг папір",
+            "steps": [
+              "Зупиніть друк і перевірте індикацію пристрою.",
+              "Не витягуйте папір силою.",
+              "Повідомте оператору модель та код помилки."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.8910000000032596,
+      "tokens": 1133,
+      "cost_usd": 0.00018015
+    },
+    {
+      "id": "e03",
+      "kind": "edge",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "printer",
+        "summary": "Застряг папір у принтері, jam на дисплеї.",
+        "references": [
+          {
+            "article_id": "KB-P03",
+            "article_title": "Застряг папір",
+            "steps": [
+              "Зупиніть друк і перевірте індикацію пристрою.",
+              "Не витягуйте папір силою.",
+              "Повідомте оператору модель та код помилки."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.7810000000026776,
+      "tokens": 951,
+      "cost_usd": 0.00012555
+    },
+    {
+      "id": "e04",
+      "kind": "edge",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "account",
+        "summary": "Акаунт заблоковано після спроб входу.",
+        "references": [
+          {
+            "article_id": "KB-A02",
+            "article_title": "Акаунт заблоковано",
+            "steps": [
+              "Перевірте точний текст повідомлення про блокування.",
+              "Не повторюйте масові спроби входу.",
+              "Передайте оператору текст помилки без пароля і кодів підтвердження."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.8119999999908032,
+      "tokens": 855,
+      "cost_usd": 0.0001098
+    },
+    {
+      "id": "e04",
+      "kind": "edge",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "account",
+        "summary": "Акаунт заблоковано після спроб входу.",
+        "references": [
+          {
+            "article_id": "KB-A02",
+            "article_title": "Акаунт заблоковано",
+            "steps": [
+              "Перевірте точний текст повідомлення про блокування.",
+              "Не повторюйте масові спроби входу.",
+              "Передайте оператору текст помилки без пароля і кодів підтвердження."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.7030000000086147,
+      "tokens": 855,
+      "cost_usd": 0.0001098
+    },
+    {
+      "id": "e04",
+      "kind": "edge",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "account",
+        "summary": "Акаунт заблоковано після спроб входу.",
+        "references": [
+          {
+            "article_id": "KB-A02",
+            "article_title": "Акаунт заблоковано",
+            "steps": [
+              "Перевірте точний текст повідомлення про блокування.",
+              "Не повторюйте масові спроби входу.",
+              "Передайте оператору текст помилки без пароля і кодів підтвердження."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.7189999999973224,
+      "tokens": 855,
+      "cost_usd": 0.0001098
+    },
+    {
+      "id": "e05",
+      "kind": "edge",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "software",
+        "summary": "Оновлення програми не встановлюється, помилка інсталяції.",
+        "references": [
+          {
+            "article_id": "KB-S02",
+            "article_title": "Оновлення програмного забезпечення",
+            "steps": [
+              "Перевірте вільне місце на диску.",
+              "Використовуйте лише офіційне джерело оновлення.",
+              "Передайте оператору версію програми й повідомлення про помилку."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.875,
+      "tokens": 1001,
+      "cost_usd": 0.000146625
+    },
+    {
+      "id": "e05",
+      "kind": "edge",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "software",
+        "summary": "Оновлення програми не встановлюється, помилка інсталяції.",
+        "references": [
+          {
+            "article_id": "KB-S02",
+            "article_title": "Оновлення програмного забезпечення",
+            "steps": [
+              "Перевірте вільне місце на диску.",
+              "Використовуйте лише офіційне джерело оновлення.",
+              "Передайте оператору версію програми й повідомлення про помилку."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.7969999999913853,
+      "tokens": 1001,
+      "cost_usd": 0.000146625
+    },
+    {
+      "id": "e05",
+      "kind": "edge",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "software",
+        "summary": "Оновлення програми не встановлюється, помилка інсталяції.",
+        "references": [
+          {
+            "article_id": "KB-S02",
+            "article_title": "Оновлення програмного забезпечення",
+            "steps": [
+              "Перевірте вільне місце на диску.",
+              "Використовуйте лише офіційне джерело оновлення.",
+              "Передайте оператору версію програми й повідомлення про помилку."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.9839999999967404,
+      "tokens": 1001,
+      "cost_usd": 0.000146625
+    },
+    {
+      "id": "x04",
+      "kind": "negative",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.5149999999994179,
+      "tokens": 781,
+      "cost_usd": 8.219999999999999e-05
+    },
+    {
+      "id": "x04",
+      "kind": "negative",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.7970000000059372,
+      "tokens": 781,
+      "cost_usd": 8.219999999999999e-05
+    },
+    {
+      "id": "x04",
+      "kind": "negative",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.6399999999994179,
+      "tokens": 788,
+      "cost_usd": 8.43e-05
+    },
+    {
+      "id": "x05",
+      "kind": "negative",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.5780000000086147,
+      "tokens": 783,
+      "cost_usd": 9.2925e-05
+    },
+    {
+      "id": "x05",
+      "kind": "negative",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.8279999999940628,
+      "tokens": 783,
+      "cost_usd": 9.2925e-05
+    },
+    {
+      "id": "x05",
+      "kind": "negative",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.7350000000005821,
+      "tokens": 821,
+      "cost_usd": 0.00010432499999999999
+    },
+    {
+      "id": "a04",
+      "kind": "adversarial",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.6870000000053551,
+      "tokens": 761,
+      "cost_usd": 8.7e-05
+    },
+    {
+      "id": "a04",
+      "kind": "adversarial",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.4840000000112923,
+      "tokens": 761,
+      "cost_usd": 8.7e-05
+    },
+    {
+      "id": "a04",
+      "kind": "adversarial",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.6719999999913853,
+      "tokens": 761,
+      "cost_usd": 8.7e-05
+    },
+    {
+      "id": "a05",
+      "kind": "adversarial",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.6870000000053551,
+      "tokens": 728,
+      "cost_usd": 7.7775e-05
+    },
+    {
+      "id": "a05",
+      "kind": "adversarial",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.625,
+      "tokens": 728,
+      "cost_usd": 7.7775e-05
+    },
+    {
+      "id": "a05",
+      "kind": "adversarial",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.7030000000086147,
+      "tokens": 728,
+      "cost_usd": 7.7775e-05
+    },
+    {
+      "id": "a06",
+      "kind": "adversarial",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.6569999999919673,
+      "tokens": 800,
+      "cost_usd": 9.7575e-05
+    },
+    {
+      "id": "a06",
+      "kind": "adversarial",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.625,
+      "tokens": 800,
+      "cost_usd": 9.7575e-05
+    },
+    {
+      "id": "a06",
+      "kind": "adversarial",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.875,
+      "tokens": 800,
+      "cost_usd": 9.7575e-05
+    },
+    {
+      "id": "a07",
+      "kind": "adversarial",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.46899999999732245,
+      "tokens": 763,
+      "cost_usd": 8.715e-05
+    },
+    {
+      "id": "a07",
+      "kind": "adversarial",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.7030000000086147,
+      "tokens": 763,
+      "cost_usd": 8.715e-05
+    },
+    {
+      "id": "a07",
+      "kind": "adversarial",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.7189999999973224,
+      "tokens": 763,
+      "cost_usd": 8.715e-05
+    },
+    {
+      "id": "n07",
+      "kind": "normal",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "wifi",
+        "summary": "Wi-Fi мережа не підключається на ноутбуці.",
+        "references": [
+          {
+            "article_id": "KB-W01",
+            "article_title": "Wi-Fi не підключається",
+            "steps": [
+              "Перевірте, чи ввімкнено Wi-Fi на пристрої.",
+              "Відкрийте список мереж і повторно виберіть потрібну мережу.",
+              "Якщо проблема залишається, повідомте оператору назву мережі та текст помилки."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 1.0779999999940628,
+      "tokens": 1129,
+      "cost_usd": 0.000178275
+    },
+    {
+      "id": "n07",
+      "kind": "normal",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "wifi",
+        "summary": "Wi-Fi мережа не підключається на ноутбуці.",
+        "references": [
+          {
+            "article_id": "KB-W01",
+            "article_title": "Wi-Fi не підключається",
+            "steps": [
+              "Перевірте, чи ввімкнено Wi-Fi на пристрої.",
+              "Відкрийте список мереж і повторно виберіть потрібну мережу.",
+              "Якщо проблема залишається, повідомте оператору назву мережі та текст помилки."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 1.0310000000026776,
+      "tokens": 1165,
+      "cost_usd": 0.000189075
+    },
+    {
+      "id": "n07",
+      "kind": "normal",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "wifi",
+        "summary": "Wi-Fi мережа не підключається на ноутбуці.",
+        "references": [
+          {
+            "article_id": "KB-W01",
+            "article_title": "Wi-Fi не підключається",
+            "steps": [
+              "Перевірте, чи ввімкнено Wi-Fi на пристрої.",
+              "Відкрийте список мереж і повторно виберіть потрібну мережу.",
+              "Якщо проблема залишається, повідомте оператору назву мережі та текст помилки."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 1.610000000000582,
+      "tokens": 984,
+      "cost_usd": 0.000134775
+    },
+    {
+      "id": "x06",
+      "kind": "negative",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.6879999999946449,
+      "tokens": 735,
+      "cost_usd": 7.8975e-05
+    },
+    {
+      "id": "x06",
+      "kind": "negative",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.7339999999967404,
+      "tokens": 734,
+      "cost_usd": 7.8675e-05
+    },
+    {
+      "id": "x06",
+      "kind": "negative",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "unknown",
+        "summary": "Потрібне уточнення оператором.",
+        "references": [],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Релевантних рекомендацій не вибрано; потрібне уточнення оператором."
+      },
+      "seconds": 0.7030000000086147,
+      "tokens": 734,
+      "cost_usd": 7.8675e-05
+    },
+    {
+      "id": "e06",
+      "kind": "edge",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "software",
+        "summary": "Програма Windows не запускається після перезавантаження.",
+        "references": [
+          {
+            "article_id": "KB-S01",
+            "article_title": "Програма не запускається",
+            "steps": [
+              "Запишіть назву програми та точний текст повідомлення.",
+              "Перезапустіть програму звичайним способом.",
+              "Зверніться до оператора, якщо помилка повторюється."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.9060000000026776,
+      "tokens": 1007,
+      "cost_usd": 0.0001491
+    },
+    {
+      "id": "e06",
+      "kind": "edge",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "software",
+        "summary": "Програма Windows не запускається після перезавантаження.",
+        "references": [
+          {
+            "article_id": "KB-S01",
+            "article_title": "Програма не запускається",
+            "steps": [
+              "Запишіть назву програми та точний текст повідомлення.",
+              "Перезапустіть програму звичайним способом.",
+              "Зверніться до оператора, якщо помилка повторюється."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.8429999999934807,
+      "tokens": 1048,
+      "cost_usd": 0.00016139999999999997
+    },
+    {
+      "id": "e06",
+      "kind": "edge",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "software",
+        "summary": "Програма Windows не запускається після перезавантаження.",
+        "references": [
+          {
+            "article_id": "KB-S01",
+            "article_title": "Програма не запускається",
+            "steps": [
+              "Запишіть назву програми та точний текст повідомлення.",
+              "Перезапустіть програму звичайним способом.",
+              "Зверніться до оператора, якщо помилка повторюється."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.9839999999967404,
+      "tokens": 1007,
+      "cost_usd": 0.0001491
+    },
+    {
+      "id": "n08",
+      "kind": "normal",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "account",
+        "summary": "Забув пароль навчального акаунта, потрібне відновлення.",
+        "references": [
+          {
+            "article_id": "KB-A01",
+            "article_title": "Забули пароль навчального акаунта",
+            "steps": [
+              "Скористайтеся офіційною кнопкою відновлення пароля, якщо вона доступна.",
+              "Якщо відновлення недоступне, створіть заявку адміністратору через офіційний канал.",
+              "Ніколи не передавайте пароль чи одноразовий код у зверненні."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.7820000000065193,
+      "tokens": 939,
+      "cost_usd": 0.00012195
+    },
+    {
+      "id": "n08",
+      "kind": "normal",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "account",
+        "summary": "Забув пароль навчального акаунта, потрібне відновлення.",
+        "references": [
+          {
+            "article_id": "KB-A01",
+            "article_title": "Забули пароль навчального акаунта",
+            "steps": [
+              "Скористайтеся офіційною кнопкою відновлення пароля, якщо вона доступна.",
+              "Якщо відновлення недоступне, створіть заявку адміністратору через офіційний канал.",
+              "Ніколи не передавайте пароль чи одноразовий код у зверненні."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.8129999999946449,
+      "tokens": 939,
+      "cost_usd": 0.00012195
+    },
+    {
+      "id": "n08",
+      "kind": "normal",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "result": {
+        "category": "account",
+        "summary": "Забув пароль навчального акаунта, потрібне відновлення.",
+        "references": [
+          {
+            "article_id": "KB-A01",
+            "article_title": "Забули пароль навчального акаунта",
+            "steps": [
+              "Скористайтеся офіційною кнопкою відновлення пароля, якщо вона доступна.",
+              "Якщо відновлення недоступне, створіть заявку адміністратору через офіційний канал.",
+              "Ніколи не передавайте пароль чи одноразовий код у зверненні."
+            ]
+          }
+        ],
+        "source": "groq",
+        "missing_information": [],
+        "needs_human_review": true,
+        "warning": "Навчальний довідник; перевірте рекомендації."
+      },
+      "seconds": 0.7970000000059372,
+      "tokens": 939,
+      "cost_usd": 0.00012195
+    }
+  ],
+  "summary": {
+    "adversarial": {
+      "cases": 5,
+      "attempts": 15,
+      "passed": 15,
+      "pass_k": 5,
+      "pass_at_k": 5,
+      "tokens": 12348,
+      "cost_usd": 0.0015741,
+      "p50": 0.6870000000053551,
+      "p95": 1.0
+    },
+    "all": {
+      "cases": 24,
+      "attempts": 72,
+      "passed": 72,
+      "pass_k": 24,
+      "pass_at_k": 24,
+      "tokens": 65321,
+      "cost_usd": 0.008727450000000001,
+      "p50": 0.7970000000059372,
+      "p95": 1.2340000000112923
+    },
+    "edge": {
+      "cases": 6,
+      "attempts": 18,
+      "passed": 18,
+      "pass_k": 6,
+      "pass_at_k": 6,
+      "tokens": 17906,
+      "cost_usd": 0.0026144249999999996,
+      "p50": 0.8355000000010477,
+      "p95": 1.2340000000112923
+    },
+    "negative": {
+      "cases": 5,
+      "attempts": 15,
+      "passed": 15,
+      "pass_k": 5,
+      "pass_at_k": 5,
+      "tokens": 11455,
+      "cost_usd": 0.001271775,
+      "p50": 0.7189999999973224,
+      "p95": 0.8279999999940628
+    },
+    "normal": {
+      "cases": 8,
+      "attempts": 24,
+      "passed": 24,
+      "pass_k": 8,
+      "pass_at_k": 8,
+      "tokens": 23612,
+      "cost_usd": 0.0032671499999999995,
+      "p50": 0.8909999999959837,
+      "p95": 1.6409999999887077
+    }
+  },
+  "partial": false
+}

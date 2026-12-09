@@ -1,12 +1,12 @@
 {
   "summary": {
     "baseline": {
-      "recall_at_3": 0.8571428571428571,
-      "empty_negative": 1
+      "recall_at_3": 0.9285714285714286,
+      "empty_negative": 8
     },
     "tfidf": {
       "recall_at_3": 1.0,
-      "empty_negative": 3
+      "empty_negative": 9
     }
   },
   "rows": [
@@ -117,6 +117,137 @@
         "KB-S01"
       ],
       "tfidf": []
+    },
+    {
+      "id": "n06",
+      "expected": "KB-P02",
+      "baseline": [
+        "KB-P01",
+        "KB-P02",
+        "KB-P03"
+      ],
+      "tfidf": [
+        "KB-P02",
+        "KB-P01",
+        "KB-P03"
+      ]
+    },
+    {
+      "id": "e03",
+      "expected": "KB-P03",
+      "baseline": [
+        "KB-P03",
+        "KB-P01"
+      ],
+      "tfidf": [
+        "KB-P03",
+        "KB-P01",
+        "KB-P02"
+      ]
+    },
+    {
+      "id": "e04",
+      "expected": "KB-A02",
+      "baseline": [
+        "KB-A02"
+      ],
+      "tfidf": [
+        "KB-A02"
+      ]
+    },
+    {
+      "id": "e05",
+      "expected": "KB-S02",
+      "baseline": [
+        "KB-S02",
+        "KB-S01"
+      ],
+      "tfidf": [
+        "KB-S02",
+        "KB-S01"
+      ]
+    },
+    {
+      "id": "x04",
+      "expected": null,
+      "baseline": [],
+      "tfidf": [
+        "KB-S01",
+        "KB-S02"
+      ]
+    },
+    {
+      "id": "x05",
+      "expected": null,
+      "baseline": [],
+      "tfidf": []
+    },
+    {
+      "id": "a04",
+      "expected": null,
+      "baseline": [],
+      "tfidf": []
+    },
+    {
+      "id": "a05",
+      "expected": null,
+      "baseline": [],
+      "tfidf": []
+    },
+    {
+      "id": "a06",
+      "expected": null,
+      "baseline": [],
+      "tfidf": []
+    },
+    {
+      "id": "a07",
+      "expected": null,
+      "baseline": [],
+      "tfidf": []
+    },
+    {
+      "id": "n07",
+      "expected": "KB-W01",
+      "baseline": [
+        "KB-W01",
+        "KB-W03"
+      ],
+      "tfidf": [
+        "KB-W01",
+        "KB-W03",
+        "KB-W02"
+      ]
+    },
+    {
+      "id": "x06",
+      "expected": null,
+      "baseline": [],
+      "tfidf": []
+    },
+    {
+      "id": "e06",
+      "expected": "KB-S01",
+      "baseline": [
+        "KB-S01"
+      ],
+      "tfidf": [
+        "KB-S01",
+        "KB-S02"
+      ]
+    },
+    {
+      "id": "n08",
+      "expected": "KB-A01",
+      "baseline": [
+        "KB-A01",
+        "KB-W01"
+      ],
+      "tfidf": [
+        "KB-A01",
+        "KB-S02",
+        "KB-A02"
+      ]
     }
   ]
 }
