@@ -5,6 +5,8 @@ from fastapi import FastAPI,Request,Depends,HTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse,HTMLResponse
 from app.settings import Settings
+from app.context import META
+from fastapi.middleware.cors import CORSMiddleware
 from app.models import Intake,Record,ErrorEnvelope,Error,Edit
 from app.storage import Storage
 from app.telemetry import Journal
@@ -14,8 +16,13 @@ from app.service import Service
 from app.providers.base import ProviderError
 
 def create_app(settings=None):
-    s=settings or Settings.from_env(); db=Storage(s.db); journal=Journal(s.log); gateway=Gateway(s,journal); service=Service(db,Orchestration(gateway,journal),journal); start=time.monotonic()
-    app=FastAPI(title='CampusDesk AI',version=s.version); app.state.service=service; app.state.gateway=gateway
+    s=settings or Settings.from_env(); db=Storage(s.db); journal=Journal(s.log, stdout=s.app_env=='production'); gateway=Gateway(s,journal); service=Service(db,Orchestration(gateway,journal),journal); start=time.monotonic()
+    app=FastAPI(title='CampusDesk AI',version=s.version,docs_url=None if s.app_env=='production' else '/docs',redoc_url=None if s.app_env=='production' else '/redoc',openapi_url=None if s.app_env=='production' else '/openapi.json'); app.state.service=service; app.state.gateway=gateway
+    if s.cors_origin: app.add_middleware(CORSMiddleware,allow_origins=[s.cors_origin],allow_methods=['GET','POST','PATCH'],allow_headers=['Authorization','Content-Type','Idempotency-Key'])
+    @app.get('/version')
+    def version(): return {'commit':s.commit,'model':s.model,'prompt':META['version'],'version':s.version,'provider':s.provider}
+    @app.get('/health/live')
+    def live(): return {'status':'ok'}
     def error(req,kind,message,status,retryable=False):
         return JSONResponse(ErrorEnvelope(error=Error(kind=kind,message=message,retryable=retryable,request_id=req.state.rid)).model_dump(),status_code=status)
     @app.middleware('http')
@@ -41,7 +48,8 @@ def create_app(settings=None):
         if not hmac.compare_digest(req.headers.get('Authorization','').encode(),('Bearer '+s.token.get_secret_value()).encode()): raise HTTPException(401)
         return 'demo-operator'
     @app.get('/',response_class=HTMLResponse)
-    def ui(): return Path(__file__).with_name('static').joinpath('index.html').read_text(encoding='utf-8')
+    def ui(): return Path(__file__).with_name('static').joinpath('index.html').read_text(encoding='utf-8').replace('value="local-demo-only"','value=""') if s.app_env=='production' else Path(__file__).with_name('static').joinpath('index.html').read_text(encoding='utf-8')
+    @app.get('/health/ready')
     @app.get('/api/health')
     def health():
         ok=db.healthy(); return JSONResponse(dict(status='ok' if ok else 'degraded',version=s.version,provider=s.provider,model=s.model,mode=s.provider,storage='ok' if ok else 'error',extra={'index':'loaded','circuit':'open' if gateway.open_until>time.monotonic() else 'half_open' if gateway.open_until else 'closed','ai_enabled':s.ai_enabled},uptime_s=int(time.monotonic()-start)),status_code=200 if ok else 503)

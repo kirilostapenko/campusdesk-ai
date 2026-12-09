@@ -1,33 +1,46 @@
-# CampusDesk AI — ПР15
-Розбір звернень IT-підтримки, чернетка з обов'язковою перевіркою оператором. Довідник — ПР16. SQLite та API ПР14 збережено.
+# CampusDesk AI — ПР20
+Навчальна IT-підтримка: класифікація звернень, чернетка з довідником, правки й підтвердження оператором. Лише синтетичні дані. Демонстраційна адреса на момент перевірки: https://magnificent-signals-area-qualifying.trycloudflare.com (тимчасова, актуальну адресу надає автор); доступ через демонстраційний токен, який адміністратор передає окремо.
 
-## Запуск (PowerShell)
+## Чистий запуск без ключа (Python 3.11.9)
+Windows PowerShell:
 ```powershell
 py -3.11 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-dev.txt
 Copy-Item .env.example .env
+.venv\Scripts\python.exe -m app.init_data
 .venv\Scripts\python.exe -m pytest -q
-.venv\Scripts\python.exe -m uvicorn app.main:create_app --factory --port 8000
+.venv\Scripts\python.exe -m app.start
 ```
-Відкрити http://127.0.0.1:8000. Для справжньої моделі встановити в .env LLM_PROVIDER=groq, LLM_API_KEY=власний ключ, LLM_MODEL=openai/gpt-oss-20b. Перезапустити сервер. Не комітити .env.
-
-## Прогін
-```powershell
-.venv\Scripts\python.exe -X utf8 -m eval.run --label mock --k 2
-.venv\Scripts\python.exe -X utf8 -m eval.run --real --label baseline --k 2 --delay 30
+Linux:
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt -r requirements-dev.txt
+cp .env.example .env
+python -m app.init_data
+python -m pytest -q
+python -m app.start
 ```
-Повтор тієї самої команди продовжує збережений прогін. При ліміті провайдера зупиняється без запису невиконаної спроби. Записи валідних відповідей синтетичних прикладів зберігаються в eval/recordings.json; режим record відтворює їх за хешем запиту. Не записувати реальні персональні дані.
+Ініціалізація виводить Storage initialized; сервер відкривається на http://127.0.0.1:8000. Токен local-demo-only лише локально. В іншому терміналі: `python scripts/smoke.py http://127.0.0.1:8000` (Windows: замість python використайте `.venv\Scripts\python.exe`).
 
-## Рішення
-Строга JSON Schema з Pydantic (обмеження довжини перевіряються локально); Groq SDK із класифікацією помилок. Шаблон prompts/triage/v1.md, недовірений вхід у JSON окремим повідомленням. Бюджет контексту консервативно оцінено за UTF-8 байтами, резерв 512 токенів; надлишок відхиляється. Історія звернень не потрібна для незалежної класифікації, тому чужі записи не передаються моделі. Денний бюджет резервується в SQLite до виклику; тарифи конфігуровані, невдалий виклик консервативно залишає резерв. Вартість оцінна. Сирий результат перевіряється до збереження; один повтор. Перевірка змісту: дослівний фрагмент входу або нейтральна фраза, дозволені уточнення, відсутність посилань на ще не підключений довідник. Це не повний захист від усіх ін'єкцій. Потокової відповіді немає.
+## Groq
+У .env задайте LLM_PROVIDER=groq, LLM_MODEL=openai/gpt-oss-20b, LLM_API_KEY (власний ключ). Перезапустіть сервер; smoke з `--provider groq`. Не публікуйте ключ. Оцінювання: `python -m eval.quality --real --label new --k 3 --delay 15`. Індекс: `python -m eval.retrieval`.
 
-Реальні вимірювання та аналіз провалів заповнюються після прогону; див. docs/measurements.md.
+## Конфігурація
+Повний перелік і значення: [.env.example](.env.example).
 
-## ПР16 — додатковий AI-компонент
-Поточний етап: локальний TF-IDF, навчальний довідник, перевірені кодом посилання. Див. `docs/pr16.md`. Попередні розділи описують історичний етап ПР15. Встановіть оновлені залежності, запустіть `python -m pytest -q`, `python -m eval.retrieval`, `python -m uvicorn app.main:create_app --factory`. Для реального провайдера використовуйте попередні параметри Groq у `.env`, оновіть APP_VERSION=0.16.0. Для нового прогону LLM використовуйте нову позначку, не перезаписуйте baseline ПР15.
+| Змінні | Призначення |
+|---|---|
+| APP_ENV, HOST, PORT, APP_VERSION, APP_COMMIT | режим, адреса, порт, версія |
+| CORS_ORIGIN | дозволений HTTPS origin |
+| DEMO_TOKEN, ACCESS_TOKEN | секрет доступу (DEMO_TOKEN має пріоритет) |
+| DATA_DIR, DB_PATH, LOG_FILE | постійний каталог, SQLite, локальний журнал |
+| LLM_PROVIDER, LLM_MODEL, LLM_API_KEY, LLM_BASE_URL | провайдер, модель, секрет, endpoint |
+| LLM_TIMEOUT_S, LLM_ATTEMPTS, REQUEST_DEADLINE | тайм-аути та повтори |
+| AI_ENABLED, AI_FALLBACK, CACHE_TTL | вимикач, резервний режим, кеш |
+| DAILY_BUDGET_USD, DAILY_TOKENS, INPUT_PRICE, OUTPUT_PRICE | бюджет і розрахункові тарифи |
+| USER_RPM, AI_CONCURRENCY | ліміти |
+| MOCK_DELAY_MS, MOCK_FAILURE_KIND, MOCK_FAILURE_RATE, RETRIEVAL_FAILURE | симуляція збоїв |
 
-## ПР17
-Інтерфейс на `/`: чернетка, джерела, правки, підтвердження та історія. Див. docs/pr17.md. Тести: `python -m pytest -q`.
-
-## ПР18
-Налаштування надійності: див. docs/pr18.md. Аналіз журналу: `python -m eval.analyze`.
+## Розгортання
+[Інструкція, стан, перевірка та відкат](docs/deployment.md). [Архітектура](docs/architecture.md), [ПР19](docs/PR19_findings.md), [AI_USAGE](AI_USAGE.md). Обмеження: один процес, спільний операторський токен, приблизний бюджет, TF-IDF, можливі помилки LLM; оператор перевіряє кожну чернетку. Розгортання через Cloudflare Quick Tunnel перевірено. [Результати ПР20](docs/PR20_findings.md). Адреса працює лише під час роботи ПК і тунелю; чистий клон та тег ще потрібно підтвердити.

@@ -14,7 +14,12 @@ class Settings(BaseModel):
     rate:float=Field(default=0,ge=0,le=1)
     db:Path=Path('state/campusdesk.sqlite3')
     log:Path=Path('logs/app.jsonl')
-    version:str='0.19.0'
+    version:str='0.20.0'
+    app_env:Literal['development','production']='development'
+    host:str='127.0.0.1'
+    port:int=Field(default=8000,ge=1,le=65535)
+    cors_origin:str=''
+    commit:str='local'
     ai_enabled:bool=True
     fallback:bool=False
     cache_ttl:int=120
@@ -31,9 +36,18 @@ class Settings(BaseModel):
     @classmethod
     def from_env(cls):
         env={**dotenv_values('.env'),**os.environ}
-        names=dict(ai_enabled='AI_ENABLED',fallback='AI_FALLBACK',cache_ttl='CACHE_TTL',attempts='LLM_ATTEMPTS',deadline='REQUEST_DEADLINE',daily_tokens='DAILY_TOKENS',user_rpm='USER_RPM',concurrency='AI_CONCURRENCY',retrieval_failure='RETRIEVAL_FAILURE',daily_budget='DAILY_BUDGET_USD',input_price='INPUT_PRICE',output_price='OUTPUT_PRICE',provider='LLM_PROVIDER',model='LLM_MODEL',api_key='LLM_API_KEY',base_url='LLM_BASE_URL',timeout='LLM_TIMEOUT_S',delay='MOCK_DELAY_MS',failure='MOCK_FAILURE_KIND',rate='MOCK_FAILURE_RATE',db='DB_PATH',log='LOG_FILE',version='APP_VERSION',token='ACCESS_TOKEN')
+        names=dict(app_env='APP_ENV',host='HOST',port='PORT',cors_origin='CORS_ORIGIN',commit='APP_COMMIT',ai_enabled='AI_ENABLED',fallback='AI_FALLBACK',cache_ttl='CACHE_TTL',attempts='LLM_ATTEMPTS',deadline='REQUEST_DEADLINE',daily_tokens='DAILY_TOKENS',user_rpm='USER_RPM',concurrency='AI_CONCURRENCY',retrieval_failure='RETRIEVAL_FAILURE',daily_budget='DAILY_BUDGET_USD',input_price='INPUT_PRICE',output_price='OUTPUT_PRICE',provider='LLM_PROVIDER',model='LLM_MODEL',api_key='LLM_API_KEY',base_url='LLM_BASE_URL',timeout='LLM_TIMEOUT_S',delay='MOCK_DELAY_MS',failure='MOCK_FAILURE_KIND',rate='MOCK_FAILURE_RATE',db='DB_PATH',log='LOG_FILE',version='APP_VERSION',token='ACCESS_TOKEN')
         try:
             s=cls(**{k:env[v] for k,v in names.items() if env.get(v) is not None})
+            if env.get('DEMO_TOKEN'): s.token=SecretStr(env['DEMO_TOKEN'])
+            if env.get('RENDER_GIT_COMMIT'): s.commit=env['RENDER_GIT_COMMIT']
+            if env.get('DATA_DIR'): s.db=Path(env['DATA_DIR'])/'campusdesk.sqlite3'
+            if s.provider=='groq' and not s.api_key.get_secret_value(): raise RuntimeError('Missing LLM_API_KEY')
+            if s.app_env=='production':
+                if len(s.token.get_secret_value())<24 or s.token.get_secret_value()=='local-demo-only': raise RuntimeError('Set DEMO_TOKEN (at least 24 characters)')
+                if not env.get('DATA_DIR'): raise RuntimeError('Missing DATA_DIR: persistent storage required')
+                if not s.cors_origin.startswith('https://') or '*' in s.cors_origin: raise RuntimeError('Set CORS_ORIGIN to HTTPS origin')
+                if s.provider=='groq' and s.model!='openai/gpt-oss-20b': raise RuntimeError('Use evaluated LLM_MODEL')
             if not s.token.get_secret_value(): raise ValueError('empty token')
             return s
         except ValueError:
