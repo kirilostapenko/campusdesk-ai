@@ -32,3 +32,17 @@ Remove-Item Env:DEMO_TOKEN
 
 ## Протокол
 Фактичні результати: [PR20_findings.md](PR20_findings.md). Публічний smoke і UI пройдено; локальний restart підтвердив збереження історії та бюджету. Повторний smoke після restart розгорнутої версії, незалежна перевірка та чистий клон ще не підтверджені.
+
+## Основне середовище: Railway
+
+Після перевірки Quick Tunnel обрано Railway для незалежної від ПК демонстрації. Підключити GitHub main, задати Custom Start Command `python -m app.start`, використати сумісну версію Python 3.11 (успішна збірка 3.11.18), створити Volume. У Variables задати APP_ENV=production, HOST=0.0.0.0, PORT=8000, DATA_DIR рівним фактичному шляху монтування Volume, CORS_ORIGIN=https://campusdesk-ai-production.up.railway.app, LLM_PROVIDER=groq, LLM_MODEL=openai/gpt-oss-20b, секретні LLM_API_KEY та DEMO_TOKEN. Решта параметрів — за .env.example та обраними лімітами. Згенерувати домен на порт 8000, застосувати Deploy. Не публікувати секрети.
+
+Smoke (Git Bash):
+```bash
+read -s -p "Token: " DEMO_TOKEN
+export DEMO_TOKEN
+./.venv/Scripts/python.exe scripts/smoke.py https://campusdesk-ai-production.up.railway.app --provider groq
+unset DEMO_TOKEN
+```
+
+Результат: 3/3 OK. Історія містить 4 попередні чернетки. Для підтвердження persistence зафіксувати ID і бюджет, виконати Restart та порівняти їх перед повторним smoke. Переглянути Deploy Logs без секретів. Для rollback використати попередній успішний deployment, попередньо перевіривши сумісність SQLite та резервну копію. Railway не гарантує безстрокову безплатну роботу.
